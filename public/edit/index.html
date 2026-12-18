@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit pages · Sprout by ChudFungus</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/edit/edit.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Sprout by ChudFungus <span class="tag">Edit pages</span></div>
+    <nav class="topnav"><a href="/">Setup steps</a><a href="/report.html" target="_blank" rel="noopener">Report a problem</a><a id="siteLink" class="hidden" target="_blank" rel="noopener">Open my site</a></nav>
+  </header>
+
+  <div class="ed">
+    <aside class="side">
+      <button class="primary wide" id="newPage">New page</button>
+      <h3>On your site</h3>
+      <p class="muted" id="siteMsg">Looking at your site…</p>
+      <ul class="plist" id="sitePages"></ul>
+      <h3>Drafts made here</h3>
+      <ul class="plist" id="drafts"></ul>
+    </aside>
+
+    <main class="work">
+      <div class="empty" id="empty">
+        <h1>Pick a page to change</h1>
+        <p class="lead">Choose a page on the left, or make a new one. Click any words to change them, or ask the AI. Nothing goes live until you press Publish.</p>
+      </div>
+
+      <div id="editor" class="hidden">
+        <div class="headrow">
+          <div class="titlewrap">
+            <h1 id="title" contenteditable="plaintext-only" spellcheck="true" aria-label="Page title"></h1>
+            <p class="addr" id="addr"></p>
+          </div>
+          <span class="state" id="state"></span>
+        </div>
+
+        <form class="ask" id="askForm">
+          <label for="ask">Ask the AI to change this page</label>
+          <div class="askrow">
+            <textarea id="ask" rows="2" maxlength="2000" placeholder="Make the heading friendlier and add a section about opening hours"></textarea>
+            <button class="primary" id="askBtn" type="submit">Change it</button>
+          </div>
+          <p class="muted small askuse"><label>AI to use <select id="askUse"></select></label> <label class="hidden">Model <select id="askModel"></select></label> <span class="hidden" id="askPlan">Using ChatGPT plan · <a target="_blank" rel="noopener" id="askManage">Manage usage</a></span></p>
+          <p class="muted small" id="askMsg" role="status"></p>
+        </form>
+
+        <div id="blocks" class="blocks"></div>
+
+        <div class="add">
+          <span class="muted">Add a block:</span>
+          <button type="button" data-add="Text">Text</button>
+          <button type="button" data-add="Hero">Big heading</button>
+          <button type="button" data-add="Cards">Cards</button>
+          <button type="button" data-add="Image">Photo</button>
+          <button type="button" data-add="Button">Button</button>
+          <button type="button" data-add="Divider">Line</button>
+          <button type="button" data-add="Menu">Menu or prices</button>
+          <button type="button" data-add="Products">Things for sale</button>
+          <button type="button" data-add="Events">Dates</button>
+          <button type="button" data-add="Quotes">Reviews</button>
+          <button type="button" data-add="FAQ">Questions</button>
+          <button type="button" data-add="Hours">Hours</button>
+          <button type="button" data-add="Team">People</button>
+          <button type="button" data-add="Logos">Logos</button>
+          <button type="button" data-add="Contact">Contact</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="bar hidden" id="bar">
+    <span class="muted small" id="saved" role="status"></span>
+    <div class="baracts">
+      <button type="button" id="undo">Undo</button>
+      <a class="btnlink" id="preview" target="_blank" rel="noopener">Preview</a>
+      <button type="button" class="primary" id="publish">Publish</button>
+    </div>
+  </footer>
+  <div class="pubmsg hidden" id="pubMsg" role="status"></div>
+
+  <script src="/model-picker.js"></script>
+  <script src="/edit/edit.js"></script>
+  <script src="/puter-bridge.js"></script>
+</body>
+</html>

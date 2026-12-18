@@ -1,0 +1,325 @@
+/* The three starting looks for draft previews. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.6; }
+.draftbar { position: sticky; top: 0; z-index: 5; text-align: center; font-size: 13px; padding: 6px; background: #f5c542; color: #222; font-weight: 600; }
+header.site, footer.site { max-width: 1040px; margin: 0 auto; padding: 18px 24px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+header.site span { opacity: .7; font-size: 15px; }
+footer.site { opacity: .7; font-size: 14px; margin-top: 40px; }
+footer.site a { color: inherit; }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; gap: 18px; }
+.blk { border-radius: 18px; padding: 28px; }
+.blk h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 12px; }
+.blk h2 { margin: 0 0 10px; font-size: 26px; }
+.blk h3 { margin: 0 0 6px; font-size: 19px; }
+.blk p { margin: 0 0 10px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.card { border-radius: 14px; padding: 18px; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.button { padding: 4px 28px; }
+figure.blk { margin: 0; padding: 0; overflow: hidden; }
+figure.blk img { width: 100%; display: block; }
+figure.blk figcaption { padding: 10px 18px; font-size: 14px; opacity: .75; }
+.ph { height: 240px; display: grid; place-items: center; font-size: 15px; opacity: .6; }
+hr.blk { border: 0; height: 1px; padding: 0; border-radius: 0; }
+
+/* Dark bento */
+.look-dark-bento { background: #0e1013; color: #eef1f4; }
+.look-dark-bento .blk.st-panel, .look-dark-bento .blk.hero, .look-dark-bento .card, .look-dark-bento .ph { background: #1a1e24; border: 1px solid #2a2f37; }
+.look-dark-bento .blk.st-accent { background: #8be38b; color: #0e1013; }
+.look-dark-bento .eyebrow { color: #8be38b; }
+.look-dark-bento .btn { background: #8be38b; color: #0e1013; }
+.look-dark-bento hr.blk { background: #2a2f37; }
+
+/* Clean light */
+.look-clean-light { background: #ffffff; color: #1b1f24; }
+.look-clean-light .blk.st-panel, .look-clean-light .card, .look-clean-light .ph { background: #f3f5f8; }
+.look-clean-light .blk.hero { background: #eef4ff; }
+.look-clean-light .blk.st-accent { background: #3b82f6; color: #fff; }
+.look-clean-light .eyebrow { color: #3b82f6; }
+.look-clean-light .btn { background: #3b82f6; color: #fff; }
+.look-clean-light hr.blk { background: #e2e6ec; }
+
+/* Journal */
+.look-journal { background: #f6f1e7; color: #2b2118; font-family: Georgia, "Times New Roman", serif; }
+.look-journal .page { max-width: 760px; }
+.look-journal .blk.st-panel, .look-journal .card, .look-journal .ph { background: #ece3d1; }
+.look-journal .blk.st-accent { background: #7a4b2a; color: #f6f1e7; }
+.look-journal .eyebrow { color: #7a4b2a; font-family: system-ui, sans-serif; }
+.look-journal .btn { background: #7a4b2a; color: #f6f1e7; font-family: system-ui, sans-serif; }
+.look-journal hr.blk { background: #d8ccb6; }
+
+/* Plain: the same look as a started site (site/theme). Light, or dark on a dark device. */
+.look-plain { background: #fbfaf7; color: #1d2421; font-family: system-ui, sans-serif; }
+.look-plain h1, .look-plain h2, .look-plain h3 { font-family: Georgia, "Times New Roman", serif; }
+.look-plain .blk.st-panel, .look-plain .card, .look-plain .ph { background: #fff; border: 1px solid #e3e0d8; }
+.look-plain .blk.hero { background: #eef4f1; }
+.look-plain .blk.st-accent, .look-plain .btn { background: #2f6f5e; color: #fff; }
+.look-plain .eyebrow { color: #2f6f5e; }
+@media (prefers-color-scheme: dark) {
+  .look-plain { background: #14181a; color: #e8ece9; }
+  .look-plain .blk.st-panel, .look-plain .card, .look-plain .ph { background: #1c2124; border-color: #2c3337; }
+  .look-plain .blk.hero { background: #1a2522; }
+  .look-plain .blk.st-accent, .look-plain .btn { background: #7cc4ae; color: #10201b; }
+  .look-plain .eyebrow { color: #7cc4ae; }
+}
+
+/* Made-up details the AI marked for the owner to swap: small and quiet, but easy to find. */
+.sample { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; vertical-align: super; line-height: 1; padding: 2px 5px; border-radius: 4px; background: rgba(127,127,127,.2); opacity: .65; white-space: nowrap; font-family: system-ui, sans-serif; font-style: normal; }
+
+/* Header and footer with the site's pages. */
+header.site { align-items: center; }
+header.site nav, footer.site nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+header.site nav { margin-left: auto; }
+header.site nav a, footer.site nav a { color: inherit; text-decoration: none; opacity: .8; }
+header.site nav a:hover, footer.site nav a:hover { opacity: 1; text-decoration: underline; }
+footer.site { justify-content: space-between; align-items: center; border-top: 1px solid rgba(127,127,127,.25); padding-top: 24px; padding-bottom: 32px; }
+footer.site .brand span { display: block; font-size: 13px; opacity: .8; }
+footer.site small { width: 100%; font-size: 12px; opacity: .7; }
+
+/* Layouts the AI picks for each block, so a page isn't one box repeated down it. */
+.hero-cta { margin: 20px 0 0 !important; }
+.blk.hero.lay-center, .blk.hero.lay-cover { text-align: center; }
+.blk.hero.lay-center .hero-art { margin: 0 auto 18px; width: 150px; height: 150px; }
+.blk.hero.lay-cover { padding-top: clamp(56px, 9vw, 110px); padding-bottom: clamp(56px, 9vw, 110px); }
+.blk.hero.lay-cover h1 { font-size: clamp(42px, 7vw, 84px); }
+.blk.hero.lay-cover .hero-art { margin: 0 auto 22px; width: 120px; height: 120px; }
+.blk.hero.lay-center p, .blk.hero.lay-cover p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.blk.text.lay-split { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 32px; align-items: start; }
+.blk.text.lay-split .blk-head { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.blk.text.lay-split h2 { text-align: left !important; }
+.blk.text.lay-quote blockquote { margin: 0 auto; max-width: 760px; text-align: center; font-size: clamp(22px, 3vw, 30px); line-height: 1.35; font-style: italic; }
+.blk.text.lay-quote cite { display: block; margin-top: 12px; font-size: 16px; font-style: normal; opacity: .75; }
+.lay-list .grid { grid-template-columns: 1fr; gap: 10px; }
+.lay-list .card { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
+.lay-list .card .card-art { grid-row: span 3; margin: 0; }
+.lay-list .card > :not(.card-art) { grid-column: 2; }
+.lay-feature .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lay-feature .card:first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; }
+.lay-feature .card:first-child .card-art { width: min(100%, 260px); height: 200px; }
+.lay-feature .card:first-child h3 { font-size: 26px; }
+.lay-gallery .card { text-align: center; }
+.lay-gallery .card-art { width: 100%; height: 160px; margin: 0 0 12px; }
+.lay-steps .grid { counter-reset: step; }
+.lay-steps .card { counter-increment: step; }
+.lay-steps .card::before { content: counter(step); display: block; font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 10px; color: var(--accent, #2f6f5e); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; text-align: center; }
+.stat b { display: block; font-size: clamp(36px, 5vw, 58px); line-height: 1.05; color: var(--accent, #2f6f5e); }
+.stat span { display: block; margin-top: 6px; font-size: 15px; opacity: .8; }
+.blk.stats h2 { text-align: center; margin-bottom: 18px; }
+/* In a half-width tile the numbers share one row and shrink, so a third number never sits alone underneath. */
+.blk.tile-half .stat-row { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; }
+.blk.tile-half .stat b { font-size: clamp(28px, 3.2vw, 40px); }
+.blk.tile-half .stat span { font-size: 13px; }
+.blk.tile-half.stats { display: flex; flex-direction: column; justify-content: center; }
+.blk.banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px; }
+.blk.banner h2 { color: inherit !important; margin-bottom: 6px; text-align: left !important; }
+.blk.banner p { margin: 0; opacity: .92; }
+.blk.st-accent .btn, .blk.banner .btn { background: var(--accent-ink, #ffffff) !important; color: var(--accent, #2f6f5e) !important; }
+@media (max-width: 640px) {
+  .blk.text.lay-split { grid-template-columns: 1fr; gap: 6px; }
+  .lay-feature .grid { grid-template-columns: 1fr; }
+  .lay-feature .card:first-child { grid-column: auto; grid-row: auto; }
+  .blk.banner { padding: 28px; }
+  header.site nav { margin-left: 0; width: 100%; }
+}
+
+/* Drawings (icons, pixel art, simple SVG). They take the site's main colour where drawn in currentColor. */
+.art { color: var(--accent, #2f6f5e); line-height: 0; }
+.art svg { width: 100%; height: 100%; display: block; overflow: hidden; }
+.blk.hero.has-art { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+.hero-art { width: clamp(120px, 22vw, 230px); height: clamp(120px, 22vw, 230px); }
+@media (max-width: 640px) { .blk.hero.has-art { grid-template-columns: 1fr; } .hero-art { order: -1; width: 120px; height: 120px; } }
+.card-art { width: 56px; height: 56px; margin-bottom: 12px; }
+.text-art { width: 64px; height: 64px; margin-bottom: 14px; }
+.blk-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.blk-head .text-art { width: 44px; height: 44px; margin: 0; flex: none; }
+.blk-head h2 { margin: 0; }
+figure.blk.drawn { padding: 32px 24px; }
+.art.big { height: 280px; display: flex; justify-content: center; }
+.art.big svg { width: auto; max-width: 100%; }
+.st-accent .art, .look-dark-bento .blk.st-accent .art { color: inherit; }
+.look-dark-bento .art { color: var(--accent, #8be38b); }
+.look-clean-light .art { color: var(--accent, #3b82f6); }
+.look-journal .art { color: var(--accent, #7a4b2a); }
+/* Text on a colour-filled band always takes the band's ink colour. */
+.blk.st-accent .eyebrow, .blk.st-accent h1, .blk.st-accent h2, .blk.st-accent h3, .blk.st-accent p { color: inherit !important; }
+.blk.st-accent .eyebrow { opacity: .85; }
+
+/* "Made with Sprout by ChudFungus": quiet, one line, takes the footer's own colours. */
+footer.site .made-with { width: 100%; margin: 6px 0 0; font-size: 12px; opacity: .65; letter-spacing: .01em; }
+footer.site .made-with a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+footer.site .made-with a:hover { opacity: 1; }
+
+
+/* ---- Blocks real sites need (menu, FAQ, reviews, hours, team, products, events, logos, contact) ---- */
+.blk h2 + .intro { margin-top: -2px; opacity: .85; }
+.menu-list { display: grid; gap: 4px 40px; }
+.lay-columns .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.menu-group { grid-column: 1 / -1; margin: 18px 0 4px !important; font-size: 14px !important; text-transform: uppercase; letter-spacing: .1em; color: var(--accent, #2f6f5e); }
+.blk.st-accent .menu-group { color: inherit; opacity: .85; }
+.menu-item { padding: 8px 0; break-inside: avoid; }
+.mi-top { display: flex; align-items: baseline; gap: 10px; }
+.mi-name { font-weight: 700; }
+.mi-dots { flex: 1; border-bottom: 2px dotted currentColor; opacity: .3; transform: translateY(-4px); min-width: 20px; }
+.mi-price { font-weight: 700; white-space: nowrap; color: var(--accent, #2f6f5e); }
+.blk.st-accent .mi-price { color: inherit; }
+.mi-note { margin: 2px 0 0 !important; font-size: 15px; opacity: .75; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item { border-bottom: 1px solid rgba(127,127,127,.28); padding: 4px 0 10px; }
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--accent, #2f6f5e); flex: none; }
+.faq-item[open] summary::after { content: "\2212"; }
+.blk.st-accent .faq-item summary::after { color: inherit; }
+.faq-a { opacity: .88; padding-right: 32px; }
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.quote-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.quote-card blockquote { margin: 0; font-size: 18px; line-height: 1.5; }
+.quote-card blockquote p:first-child::before { content: "\201C"; display: block; font-size: 54px; line-height: .8; height: 26px; font-family: Georgia, serif; color: var(--accent, #2f6f5e); }
+.quote-card figcaption b { display: block; }
+.quote-card figcaption span { font-size: 14px; opacity: .7; }
+.lay-single .quote-grid { grid-template-columns: 1fr; }
+.lay-single .quote-card { text-align: center; align-items: center; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.lay-single .quote-card blockquote { font-size: clamp(22px, 3vw, 32px); font-style: italic; max-width: 780px; }
+.lay-single .quote-card blockquote p:first-child::before { margin: 0 auto; }
+.lay-single .quote-card:not(:first-child) { display: none; }
+.hours-list { margin: 0; display: grid; gap: 0; max-width: 560px; }
+.blk.hours h2 { margin-bottom: 14px; }
+.hours-row { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid rgba(127,127,127,.22); }
+.hours-row dt { font-weight: 700; }
+.hours-row dd { margin: 0; text-align: right; }
+.hours-note { margin-top: 12px; font-size: 15px; opacity: .75; }
+/* A full-width Hours block sets the heading and note beside the times, so the row isn't half empty. */
+.blk.hours:not(.tile-half) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 40px; align-items: start; }
+.blk.hours:not(.tile-half) .hours-list { max-width: none; }
+.blk.hours:not(.tile-half) .hours-note { margin-top: 0; }
+@media (max-width: 700px) { .blk.hours:not(.tile-half) { grid-template-columns: 1fr; } }
+.team-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.person { text-align: center; }
+.person .avatar, .person .person-art { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; }
+.person .avatar { display: grid; place-items: center; font-size: 32px; font-weight: 800; background: var(--accent, #2f6f5e); color: var(--accent-ink, #fff); letter-spacing: .02em; }
+.person .person-art { overflow: hidden; }
+.person .role { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-bottom: 8px; }
+.blk.team.lay-list .team-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.blk.team.lay-list .person { text-align: left; display: grid; grid-template-columns: 80px 1fr; gap: 18px; align-items: start; }
+.blk.team.lay-list .person .avatar, .blk.team.lay-list .person .person-art { width: 80px; height: 80px; margin: 0; font-size: 26px; }
+.product-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.product { display: flex; flex-direction: column; }
+.product-art { height: 160px; margin: -4px 0 14px; display: flex; justify-content: center; }
+.product-art svg { width: auto; max-width: 100%; }
+.product-art.is-line { height: 84px; justify-content: flex-start; margin-bottom: 10px; }
+.lay-gallery .card-art.is-line { height: 96px; }
+.product-text { display: flex; flex-direction: column; flex: 1; }
+.product-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.price { font-weight: 800; font-size: 19px; color: var(--accent, #2f6f5e); white-space: nowrap; }
+/* In a grid of cards the price sits under the name, so long names and prices like "Offers over $1.45m" fit. */
+.blk.products:not(.lay-list) .product-top { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 6px; }
+.blk.products:not(.lay-list) .price { white-space: normal; font-size: 22px; }
+.product-top h3 { min-width: 0; overflow-wrap: anywhere; }
+.product .btn.small { margin-top: auto; align-self: flex-start; }
+.btn.small { padding: 8px 16px; font-size: 15px; border-radius: 10px; }
+.blk.products.lay-list .product-grid { grid-template-columns: 1fr; }
+.blk.products.lay-list .product { flex-direction: row; gap: 20px; align-items: center; }
+.blk.products.lay-list .product-art { width: 110px; height: 110px; margin: 0; flex: none; }
+.event-list { display: grid; gap: 12px; }
+.event { display: grid; grid-template-columns: 120px 1fr auto; gap: 22px; align-items: center; }
+.event-date { font-weight: 800; font-size: 20px; line-height: 1.15; color: var(--accent, #2f6f5e); text-transform: uppercase; letter-spacing: .02em; }
+.event .place { font-size: 15px; opacity: .75; margin-bottom: 4px; }
+.event p { margin: 0 !important; }
+.blk.events.lay-cards .event-list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.blk.events.lay-cards .event { grid-template-columns: 1fr; gap: 8px; align-items: start; }
+.blk.events.lay-cards .event .btn { justify-self: start; }
+.event .btn { justify-self: start; width: auto; }
+.contact-rows { overflow-wrap: anywhere; }
+.look-tiles .blk.contact.tile-half { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+.logo-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 44px; padding: 6px 0; }
+.blk.logos h2 { text-align: center; font-size: 14px !important; text-transform: uppercase; letter-spacing: .14em; opacity: .7; margin-bottom: 18px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.01em; opacity: .72; }
+.logo-art { width: 34px; height: 34px; }
+.blk.contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.contact-main .btn { margin-top: 10px; }
+.contact-rows { display: grid; gap: 4px; }
+.c-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(127,127,127,.22); align-items: baseline; }
+.c-label { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; opacity: .65; font-weight: 700; }
+.c-row a { color: inherit; font-weight: 700; }
+/* More layouts: rows of big drawings beside the words, airy columns, a bold number band. */
+.lay-rows .grid { grid-template-columns: 1fr; gap: 22px; }
+.row-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 34px; align-items: center; }
+.row-card:nth-child(even) .row-art { order: 2; }
+.row-art { height: 220px; display: flex; justify-content: center; }
+.row-art svg { width: auto; max-width: 100%; }
+.row-art.is-line { height: 130px; }
+.row-card h3 { font-size: 24px; }
+.lay-columns .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 44px; }
+.blk.cards.lay-columns .card { background: transparent !important; border: 0 !important; box-shadow: none !important; border-top: 2px solid var(--accent, #2f6f5e) !important; padding: 16px 0 0 !important; border-radius: 0 !important; }
+.blk.cards.lay-columns .card-art { width: 72px; height: 72px; margin-bottom: 14px; }
+.blk.st-accent .stat b, .blk.st-accent .stat span { color: inherit !important; }
+.blk.stats.lay-band .stat span { opacity: .9; }
+.blk.hero.lay-center .hero-cta, .blk.hero.lay-cover .hero-cta { margin: 20px auto 0 !important; }
+@media (max-width: 640px) {
+  .lay-columns .menu-list, .lay-columns .grid { grid-template-columns: 1fr; }
+  .event { grid-template-columns: 1fr; gap: 6px; }
+  .event .btn { justify-self: start; }
+  .blk.contact { grid-template-columns: 1fr; gap: 18px; }
+  .row-card { grid-template-columns: 1fr; gap: 12px; }
+  .row-card:nth-child(even) .row-art { order: 0; }
+  .row-art { height: 160px; }
+  .blk.products.lay-list .product { flex-direction: column; align-items: flex-start; }
+  .logo-strip { gap: 12px 26px; }
+  .logo { font-size: 17px; }
+}
+
+/* Tiles: bold rounded tiles in a mosaic. Short blocks pair up side by side on wide screens. */
+.look-tiles { background: #f2efe9; color: #16161a; }
+.look-tiles .page { grid-template-columns: 1fr 1fr; gap: 16px; }
+.look-tiles .page > * { grid-column: 1 / -1; min-width: 0; }
+.look-tiles .page > .tile-half { grid-column: auto; }
+.look-tiles .blk { border-radius: 28px; padding: 34px; }
+.look-tiles .blk.st-panel, .look-tiles .blk.st-plain:not(.button):not(.divider):not(.hero), .look-tiles .card, .look-tiles .ph { background: #ffffff; }
+.look-tiles .blk.hero { background: #16161a; color: #f2efe9; }
+.look-tiles .blk.st-accent, .look-tiles .btn { background: #ff5a36; color: #ffffff; }
+.look-tiles .eyebrow { color: #ff5a36; }
+.look-tiles .blk h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; line-height: 1.1; }
+.look-tiles .card { border-radius: 22px; }
+.look-tiles .art { color: var(--accent, #ff5a36); }
+.look-tiles hr.blk { background: #dcd6cc; }
+@media (prefers-color-scheme: dark) {
+  .look-tiles { background: #121214; color: #f2efe9; }
+  .look-tiles .blk.st-panel, .look-tiles .blk.st-plain:not(.button):not(.divider):not(.hero), .look-tiles .card, .look-tiles .ph { background: #1d1d21; }
+  .look-tiles .blk.hero { background: #f2efe9; color: #16161a; }
+}
+@media (max-width: 760px) {
+  .look-tiles .page { grid-template-columns: 1fr; }
+  .look-tiles .blk { padding: 24px; border-radius: 22px; }
+}
+
+/* ---- Poster: cream paper, thick black outlines and hard offset shadows, like a printed gig poster ---- */
+.look-poster { background: #fff6e0; color: #111111; }
+.look-poster .blk.st-panel, .look-poster .card, .look-poster .ph, .look-poster .blk.quotes .quote-card, .look-poster .blk.faq.st-plain, .look-poster .blk.hours.st-plain, .look-poster .blk.contact.st-plain { background: #ffffff; border: 3px solid #111111; box-shadow: 6px 6px 0 #111111; }
+.look-poster .blk { border-radius: 14px; }
+.look-poster .card { border-radius: 12px; }
+.look-poster .blk.hero { background: var(--accent, #ffd23f); color: var(--accent-ink, #111111); border: 3px solid #111111 !important; box-shadow: 8px 8px 0 #111111; }
+.look-poster .blk.st-accent { background: #ff5470; color: #111111; border: 3px solid #111111; box-shadow: 6px 6px 0 #111111; }
+.look-poster .btn { background: #ff5470; color: #111111; border: 3px solid #111111; box-shadow: 4px 4px 0 #111111; font-weight: 800; }
+.look-poster .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111111; }
+.look-poster .blk.hero .btn, .look-poster .blk.st-accent .btn { background: #ffffff !important; color: #111111 !important; }
+.look-poster .eyebrow { color: #111111; background: #9be7ff; display: inline-block; padding: 3px 10px; border: 2px solid #111111; border-radius: 12px; }
+.look-poster .blk.hero .eyebrow, .look-poster .blk.st-accent .eyebrow { color: #111111 !important; }
+.look-poster h1, .look-poster h2 { font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.look-poster .blk h2 { font-size: clamp(28px, 3.8vw, 42px); }
+.look-poster hr.blk { background: #111111; height: 3px; }
+.look-poster .art { color: var(--accent, #ff5470); }
+.look-poster .event-date { color: #111111; }
+.look-poster .price { background: #ffd23f; color: #111111; border: 2px solid #111111; border-radius: 8px; padding: 0 8px; }
+@media (max-width: 760px) {
+  .look-poster .blk.st-panel, .look-poster .card, .look-poster .blk.hero { box-shadow: 4px 4px 0 #111111; }
+}
+/* A drawing on a coloured block takes the block's text colour, so it never vanishes into that colour. */
+[class*="look-"] .blk.st-accent > .art, [class*="look-"] .blk.st-accent > .side .art, [class*="look-"] .blk.st-accent > h2 .art { color: inherit; }
+
+/* Cards inside a coloured (accent) section: the section sets the text colour, so the cards must not
+   bring their own page-coloured background, or dark text can land on a dark card. Tint them from the
+   section's own text colour instead, which reads on any accent. */
+.blk.st-accent .card, .blk.st-accent .ph { background: color-mix(in srgb, currentColor 8%, transparent) !important; border-color: color-mix(in srgb, currentColor 22%, transparent) !important; color: inherit; }
+.blk.st-accent .price { color: inherit; }

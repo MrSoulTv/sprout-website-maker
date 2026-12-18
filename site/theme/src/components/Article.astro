@@ -1,0 +1,57 @@
+---
+// One page: title, summary, date, text, any sections made in the visual
+// editor, links to its sub-pages, and the contact forms on /contact/.
+import { readCatalog, safeLink, dateOf, fmtDate } from "../lib/catalog.mjs";
+import { markdown } from "../lib/markdown.mjs";
+const { page } = Astro.props;
+const { pages, settings } = readCatalog();
+const date = dateOf(page);
+const children = pages.filter((p) => p.slug.startsWith(page.slug + "/") && !p.slug.slice(page.slug.length + 1).includes("/"));
+const parts = Array.isArray(page.visualParts) ? [...page.visualParts] : [];
+// A page that opens with a big heading block uses it as the page's own heading.
+const heroFirst = page.visualLayout?.content?.[0]?.type === "Hero" && parts.length > 0;
+if (heroFirst) parts[0] = parts[0].replace("<h2>", "<h1>").replace("</h2>", "</h1>");
+const showBody = !page.visualLayout?.content?.some((b) => b.type === "ArticleBody");
+const forms = page.slug === "contact" && Array.isArray(settings.forms) ? settings.forms.filter((f) => f.title !== "Issue report") : [];
+---
+<article class="reading">
+  {!heroFirst && page.eyebrow && <p class="eyebrow">{page.eyebrow}</p>}
+  {!heroFirst && <h1>{page.title}</h1>}
+  {!heroFirst && page.summary && <p class="lede">{page.summary}</p>}
+  {(date || page.statusText) && (
+    <p class="meta">
+      {date && <time datetime={date.toISOString()}>{fmtDate(date)}</time>}
+      {date && page.statusText && " · "}
+      {page.statusText}
+    </p>
+  )}
+  {showBody && page.body && <div class="prose" set:html={markdown(page.body)} />}
+  {parts.length > 0 && <div class="sections" set:html={parts.join("")} />}
+  {children.length > 0 && (
+    <ul class="cards">
+      {children.map((p) => (
+        <li><a href={"/" + p.slug + "/"}><strong>{p.title}</strong>{p.summary && <span>{p.summary}</span>}</a></li>
+      ))}
+    </ul>
+  )}
+  {page.slug === "support" && settings.donate && (
+    <p><a class="btn" href={safeLink(settings.donate)}>Support this site</a></p>
+  )}
+  {forms.map((form) => (
+    <form class="form-card" method="post" action="/form-submit">
+      <h2>{form.title}</h2>
+      <input type="hidden" name="form" value={form.id} />
+      {(form.fields || []).map((f) => (
+        <label>
+          {f.label}
+          {f.blockType === "textarea" ? (
+            <textarea name={f.name} required={f.required} />
+          ) : (
+            <input type={f.blockType === "email" ? "email" : "text"} name={f.name} required={f.required} />
+          )}
+        </label>
+      ))}
+      <button class="btn" type="submit">Send</button>
+    </form>
+  ))}
+</article>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Sprout by ChudFungus</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/try/try.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Sprout by ChudFungus <span class="tag">try it</span></div>
+  </header>
+
+  <main class="trywrap">
+    <section class="card">
+      <h1>Try it before you download</h1>
+      <p class="lead">Describe a page and a small AI makes a one-page demo. It runs in your own browser, so there's no sign-up and nothing you type leaves your device.</p>
+
+      <div class="engine" id="engine">
+        <p id="engineText">Checking what your browser can do…</p>
+        <div class="row hidden" id="engineChoice">
+          <label class="check"><input type="radio" name="size" value="small" checked> Quick (about 0.5 GB download)</label>
+          <label class="check"><input type="radio" name="size" value="better"> Better (about 1 GB download)</label>
+          <button class="primary" id="load">Start the AI</button>
+        </div>
+        <div class="bar hidden" id="barWrap"><div id="bar"></div></div>
+        <p class="muted" id="loadText"></p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab on" data-tab="make" aria-selected="true">Make a demo page</button>
+        <button role="tab" class="tab" data-tab="ask" aria-selected="false">Ask about Sprout</button>
+      </div>
+
+      <div data-pane="make">
+        <div class="prompt">
+          <textarea id="makePrompt" rows="3" maxlength="600" placeholder="A page for my dog-walking business in Brisbane, with prices and a button to book"></textarea>
+          <div class="row">
+            <select id="look" aria-label="Look"><option value="dark-bento">Dark bento</option><option value="clean-light">Clean light</option><option value="journal">Journal</option></select>
+            <button class="primary" id="make" disabled>Make my demo</button>
+          </div>
+        </div>
+        <p class="result" id="makeResult" role="status"></p>
+        <iframe id="demo" class="demo hidden" title="Your demo page" sandbox></iframe>
+      </div>
+
+      <div data-pane="ask" class="hidden">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="prompt" id="askForm">
+          <textarea id="askPrompt" rows="2" maxlength="400" placeholder="Do I need to pay for an AI to use it?"></textarea>
+          <div class="row"><span class="muted">Answers come from a short fact sheet. It may still get things wrong.</span><button class="primary" id="ask" disabled>Ask</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/try/try.js"></script>
+</body>
+</html>

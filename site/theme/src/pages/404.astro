@@ -1,0 +1,9 @@
+---
+import Site from "../layouts/Site.astro";
+import Article from "../components/Article.astro";
+import { findPage } from "../lib/catalog.mjs";
+const page = findPage("404") || { slug: "404", title: "Page not found", summary: "This page may have moved.", body: "[Go to the home page](/)" };
+---
+<Site title={page.title} description={page.summary}>
+  <Article page={page} />
+</Site>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started · Sprout by ChudFungus</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Sprout by ChudFungus <span class="tag">first try</span></div>
+    <nav class="topnav"><a href="/report.html" target="_blank" rel="noopener">Report a problem</a><a class="support hidden" id="supportTop" href="#" target="_blank" rel="noopener">Support this project</a></nav>
+  </header>
+
+  <main class="layout">
+    <nav class="steps" aria-label="Steps">
+      <ol id="stepList">
+        <li data-step="1">Welcome</li>
+        <li data-step="2">Name your site</li>
+        <li data-step="3">Pick a look</li>
+        <li data-step="4">Connections</li>
+        <li data-step="5">Put it online</li>
+        <li data-step="6">Build your pages</li>
+      </ol>
+      <p class="saved" id="saved">Your answers save as you go.</p>
+    </nav>
+
+    <section class="card" data-panel="1">
+      <h1>Let's make your website</h1>
+      <p class="lead">This page walks you through six short steps. You can stop any time and come back where you left off.</p>
+      <div class="bento">
+        <div class="tile"><h3>What it does</h3><p>Runs a real website on this computer. You build pages by typing what you want, or by clicking and editing.</p></div>
+        <div class="tile"><h3>What you'll need</h3><p>This computer, switched on. Later, if you want: a domain name and an AI account like ChatGPT or Claude.</p></div>
+        <div class="tile"><h3>What it won't do</h3><p>It never publishes anything on its own. An AI only makes drafts. You press Publish.</p></div>
+        <div class="tile"><h3>Free to use</h3><p>No subscription. If it helps you, there's a support link you can use.</p></div>
+      </div>
+      <a class="support-inline hidden" id="supportInline" href="#" target="_blank" rel="noopener">Support this project</a>
+      <div class="actions"><button class="primary" data-next>Get started</button></div>
+    </section>
+
+    <section class="card hidden" data-panel="2">
+      <h1>Name your site</h1>
+      <p class="lead">You can change all of this later.</p>
+      <label>Site name<input id="siteName" maxlength="80" placeholder="My Bakery"></label>
+      <label>One line about it<input id="tagline" maxlength="160" placeholder="Fresh bread every morning, baked on the corner"></label>
+      <label>Language
+        <select id="language"><option value="en-AU">English (Australia)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select>
+      </label>
+      <div class="actions"><button data-back>Back</button><button class="primary" data-next>Next</button></div>
+    </section>
+
+    <section class="card hidden" data-panel="3">
+      <h1>Pick a look</h1>
+      <p class="lead">Start from a template made for your kind of site, or pick a look and build from scratch. You can change everything later.</p>
+      <div class="note" id="tplBox">
+        <h3>Start from a template</h3>
+        <p>A ready-made site for your kind of business: pages, look, colours and sample text. Sample details like prices and phone numbers are marked, so you can find them and swap in your own. Sprout remembers which template you started from, so the AI keeps to its plan.</p>
+        <p class="result" id="tplResult" role="status"></p>
+        <input class="tplfind" id="tplFind" type="search" placeholder="Find one: gym, wedding, lawyer, cafe…" aria-label="Find a template by kind of site" autocomplete="off">
+        <p class="tplnone" id="tplNone" hidden>No template for that yet. Pick the closest one, or build from scratch with a look below and tell the AI what the site is for.</p>
+        <div class="tpls" id="tplList"></div>
+      </div>
+      <h3>Or pick a look</h3>
+      <div class="choices" data-field="look">
+        <button class="choice" data-value="plain"><span class="swatch s-plain"></span><b>Plain</b><small>Simple and easy to read. Light or dark, following each visitor's device.</small></button>
+        <button class="choice" data-value="clean-light"><span class="swatch s-light"></span><b>Clean light</b><small>Crisp and bright, for shops, apps and businesses.</small></button>
+        <button class="choice" data-value="dark-bento"><span class="swatch s-dark"></span><b>Dark bento</b><small>Dark with neon highlights, for games, music and tech.</small></button>
+        <button class="choice" data-value="journal"><span class="swatch s-journal"></span><b>Journal</b><small>Warm paper and a book font, for writing and posts.</small></button>
+        <button class="choice" data-value="tiles"><span class="swatch s-tiles"></span><b>Tiles</b><small>Bold rounded tiles in a mosaic, for portfolios and home pages.</small></button>
+        <button class="choice" data-value="poster"><span class="swatch s-poster"></span><b>Poster</b><small>Thick black outlines and bright blocks, for events, bands and fun shops.</small></button>
+      </div>
+      <div class="note" id="colorBox">
+        <h3>Colours</h3>
+        <p>Two colours for the whole site. Leave this off to keep the look's own colours.</p>
+        <label class="check"><input type="checkbox" id="cOwn"> Use my own colours</label>
+        <div class="row colorrow">
+          <label>Main colour <small>(buttons and highlights)</small><input type="color" id="cMain" value="#2f8f83"></label>
+          <label>Second colour <small>(headings)</small><input type="color" id="cSecond" value="#e0782f"></label>
+        </div>
+        <p class="result" id="cResult" role="status"></p>
+      </div>
+      <div class="note" id="designBox">
+        <h3>Design</h3>
+        <p>Pick a feel for the whole site. The sample below changes as you pick, and you can fine-tune each part.</p>
+        <div class="presets" id="presets"></div>
+        <details class="extra" id="designMore">
+          <summary>Fine-tune fonts, corners, spacing and layout</summary>
+          <div class="designgrid" id="designGrid"></div>
+        </details>
+        <p class="result" id="dResult" role="status"></p>
+        <iframe class="sample" id="sampleFrame" title="Sample page in your look" src="/sample" loading="lazy"></iframe>
+      </div>
+      <div class="actions"><button data-back>Back</button><button class="primary" data-next>Next</button></div>
+    </section>
+
+    <section class="card hidden" data-panel="4">
+      <h1>Connections</h1>
+      <p class="lead">Add the AIs this site may use. Every AI gets the same job and the same page format, and everything it makes is a draft until you publish. Keys and sign-ins are locked on this computer and never shown again.</p>
+      <div class="connlist" id="connList"></div>
+      <p class="result" id="connStatus" role="status"></p>
+      <details class="extra" id="addBox" open>
+        <summary>Add an AI</summary>
+        <div id="kindChoices"></div>
+        <form class="connform hidden" id="addForm" autocomplete="off"></form>
+      </details>
+      <dialog id="planWelcome">
+        <h2>You're using your ChatGPT plan.</h2>
+        <p>Eligible usage in this app uses your ChatGPT plan. Manage usage in your ChatGPT settings.</p>
+        <div class="row"><button type="button" class="primary" id="planWelcomeOk">Got it</button></div>
+      </dialog>
+
+      <div class="note" id="mcpBox">
+        <h3>Your private AI link</h3>
+        <p>Paste this link into an AI app as a connector (sometimes called an MCP server). That AI can then read your pages and save drafts, with the same tools as the prompt box. It can't publish or delete anything.</p>
+        <div class="linkrow hidden" id="mcpOn">
+          <input id="mcpUrl" readonly aria-label="Your private AI link">
+          <button type="button" id="mcpCopy">Copy</button>
+        </div>
+        <p class="muted" id="mcpWhere"></p>
+        <div class="row">
+          <button type="button" id="mcpToggle">Turn on the link</button>
+          <button type="button" class="hidden" id="mcpNew">Make a new link</button>
+        </div>
+        <p class="muted">Treat it like a password: anyone with the link can save drafts. Making a new link stops the old one.</p>
+        <p>Help for your AI: <a href="/pack/connect-your-ai.md" target="_blank" rel="noopener">how to connect Claude, ChatGPT, a free AI or one on your computer</a>. To make your AI work like Sprout's own helper, give it <a href="/pack/SKILL.md" target="_blank" rel="noopener">the Claude skill</a>, <a href="/pack/chatgpt.txt" target="_blank" rel="noopener">the ChatGPT instructions</a> or <a href="/pack/local-model.txt" target="_blank" rel="noopener">the short prompt for a model on your computer</a>. <a href="/pack/mcp-tools.md" target="_blank" rel="noopener">What each tool does</a>.</p>
+      </div>
+      <div class="actions"><button data-back>Back</button><button class="primary" data-next>Next</button></div>
+    </section>
+
+    <section class="card hidden" data-panel="5">
+      <h1>Put it online</h1>
+      <p class="lead">Start your site on this computer first. Putting it online is optional and can wait.</p>
+      <div class="note" id="siteBox">
+        <h3>Start your site on this computer</h3>
+        <p>This runs the real site, with its pages, editor and sign-in, using Docker. It starts empty, and nothing is online.</p>
+        <p class="result" id="siteState" role="status">Checking…</p>
+        <div class="row">
+          <button class="primary" id="siteStart">Start my site</button>
+          <button id="siteStop" class="hidden">Stop my site</button>
+          <a id="siteOpen" class="hidden" target="_blank" rel="noopener">Open my site</a>
+          <a id="siteAdmin" class="hidden" target="_blank" rel="noopener">Open the editor</a>
+        </div>
+        <form id="ownerForm" class="hidden" autocomplete="on">
+          <h3>Your sign-in for the editor</h3>
+          <label>Email<input id="oEmail" type="email" maxlength="200" autocomplete="username" required></label>
+          <label>Password (8 or more characters)<input id="oPass" type="password" minlength="8" maxlength="200" autocomplete="new-password" required></label>
+          <label>Type it again<input id="oPass2" type="password" minlength="8" maxlength="200" autocomplete="new-password" required></label>
+          <div class="row"><button class="primary" type="submit" id="ownerSave">Save sign-in</button></div>
+          <p class="result" id="ownerResult" role="status"></p>
+        </form>
+        <form id="membersBox" class="hidden">
+          <h3>Members and forum</h3>
+          <p>Visitors can make an account on your site, and you can run a forum. Codes for supporters, roles, Google sign-in and moderation are on your site's Manage page. Sign in there with the same email and password as the editor.</p>
+          <p class="result" id="membersState" role="status"></p>
+          <label>Who can make an account
+            <select id="mJoin">
+              <option value="open">Anyone</option>
+              <option value="approval">Anyone, but I approve them before they post</option>
+              <option value="code">Only people with an early-access code</option>
+              <option value="closed">Nobody for now</option>
+            </select></label>
+          <label class="check"><input type="checkbox" id="mForum"> Show the forum</label>
+          <div class="row"><button type="submit" id="mSave">Save</button><a id="mManage" target="_blank" rel="noopener">Open Manage</a><a id="mForumLink" target="_blank" rel="noopener">Open the forum</a></div>
+        </form>
+      </div>
+      <div class="choices" data-field="online">
+        <button class="choice" data-value="local"><b>Keep it on this computer</b><small>Only you can see it. Costs nothing.</small></button>
+        <button class="choice" data-value="cloudflare"><b>Use my own domain with Cloudflare</b><small>Free Cloudflare account. No router changes.</small></button>
+      </div>
+      <div class="note hidden" id="cfNote">
+        <h3>Three words first</h3>
+        <ul class="plain">
+          <li><b>Domain name:</b> the address people type, like mybakery.com. You buy it once a year from any seller.</li>
+          <li><b>Nameservers:</b> tell the internet that Cloudflare looks after your domain. Cloudflare shows you which two to copy.</li>
+          <li><b>Tunnel:</b> a safe connection from this computer to Cloudflare, so you don't open anything on your router.</li>
+        </ul>
+        <label>Your domain<input id="domain" maxlength="120" placeholder="mybakery.com"></label>
+        <h3>Six steps, about 15 minutes</h3>
+        <ol class="howto">
+          <li>Sign in to your free Cloudflare account at <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">dash.cloudflare.com</a>. If your domain isn't there yet, choose <b>Add a domain</b>, then copy the two nameservers it shows into the place you bought the domain. That part can take a few hours to start working.</li>
+          <li>Go to <b>Networking</b>, then <b>Tunnels</b>, then <b>Create a tunnel</b>. Give it a name, like my-website, and choose <b>Create Tunnel</b>.</li>
+          <li>Choose <b>Docker</b>, then copy the command Cloudflare shows. Paste it in the box below, not into a terminal. It holds a secret key, so don't share it anywhere else.</li>
+          <li>Type the address for your site below, like www.mybakery.com, and choose <b>Connect</b>.</li>
+          <li>Back in Cloudflare, open your tunnel's <b>Routes</b> tab, choose <b>Add route</b>, then <b>Published application</b>. Pick the same address, and set the <b>Service URL</b> to <code>http://web:8080</code>.</li>
+          <li>Choose <b>Check</b> here to see your site from the internet.</li>
+        </ol>
+        <form id="cfForm" autocomplete="off">
+          <label>The command from Cloudflare<input id="cfToken" type="password" maxlength="4000" spellcheck="false" placeholder="Paste it here"></label>
+          <label>Your site's address<input id="cfHost" maxlength="253" spellcheck="false" placeholder="www.mybakery.com"></label>
+          <div class="row">
+            <button class="primary" type="submit" id="cfConnect">Connect</button>
+            <button type="button" id="cfCheck" class="hidden">Check</button>
+            <button type="button" id="cfOff" class="hidden">Disconnect</button>
+            <a id="cfOpen" class="hidden" target="_blank" rel="noopener">Open my site online</a>
+          </div>
+          <p class="result" id="cfResult" role="status"></p>
+        </form>
+        <p class="muted">Your key stays on this computer. This page never changes your Cloudflare settings; you do those steps yourself.</p>
+      </div>
+      <div class="actions"><button data-back>Back</button><button class="primary" data-next>Next</button></div>
+    </section>
+
+    <section class="card hidden" data-panel="6">
+      <h1>Build your pages</h1>
+      <p class="lead">Say what you want in your own words. The AI makes a draft you can preview, change or undo. Nothing goes live.</p>
+      <p class="note editnote">Once your site is running, <a class="primary btnish" href="/edit/">Edit pages</a> lets you click any words to change them, add blocks, ask the AI, and publish to your site.</p>
+      <div class="prompt">
+        <label class="pagepick">Page to make or change <select id="pageSelect"><option value="">A new page</option></select></label>
+        <div class="userow"><label>AI to use <select id="useConn"></select></label><label class="hidden">Model <select id="useModel"></select></label><span class="plannote hidden" id="planNote">Using ChatGPT plan · <a target="_blank" rel="noopener" id="planManage">Manage usage</a></span></div>
+        <div class="ideas" id="ideas" aria-label="Ideas to start from">
+          <span class="muted">Not sure what to type? Start from one:</span>
+          <button type="button" class="idea" data-new="1" data-text="A home page that says what we do, who it's for, why people choose us, and a button to get in touch.">Home page</button>
+          <button type="button" class="idea" data-new="1" data-text="An About page with our story, what we care about, and the people behind it.">About page</button>
+          <button type="button" class="idea" data-new="1" data-text="A Services page listing what we offer, with a short line and a sample price for each, and a button to book.">Services page</button>
+          <button type="button" class="idea" data-new="1" data-text="A Contact page with how to reach us, our opening hours and where to find us.">Contact page</button>
+          <button type="button" class="idea" data-look="1" data-text="Change the look of the whole site: ">Change the look</button>
+        </div>
+        <textarea id="prompt" rows="4" maxlength="2000" placeholder="A home page for my bakery with our opening hours, a photo of the shop and a button to call us"></textarea>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="compare"> Compare with second AI</label>
+          <button class="primary" id="sendPrompt">Make a draft</button>
+        </div>
+      </div>
+      <p class="result" id="promptResult" role="status"></p>
+      <div class="row hidden" id="colorSuggest"><span id="colorSuggestText"></span><a id="colorSuggestPreview" target="_blank" rel="noopener">Preview it</a><button type="button" class="primary" id="colorSuggestUse">Use this look</button></div>
+      <div class="previews" id="previews"></div>
+      <div class="row" id="downloadRow"><button type="button" id="downloadSite">Download my site</button><span class="muted">Every page as plain web pages in one zip, ready for any free host. Instructions are inside.</span></div>
+      <p class="result" id="downloadResult" role="status"></p>
+      <details class="extra" id="guideBox">
+        <summary>Notes for the AI (used for every page)</summary>
+        <p class="muted">The AI reads these every time it makes or changes a page, here and in Edit pages, so your pages stay consistent. Your first request is saved here to start with.</p>
+        <textarea id="guide" rows="5" maxlength="2000" placeholder="Who the site is for, how it should sound, words to use or avoid"></textarea>
+        <div class="row"><button type="button" id="guideSave">Save notes</button><span class="result" id="guideResult" role="status"></span></div>
+      </details>
+      <details class="extra">
+        <summary>Support link (for the owner of this copy)</summary>
+        <label>Patreon or donate link<input id="supportLink" maxlength="300" placeholder="https://..."></label>
+        <p class="muted">Shows on the welcome step, the top bar and your pages' footer. Leave empty to hide it.</p>
+      </details>
+      <p class="result" id="finishResult" role="status"></p>
+      <div class="actions"><button data-back>Back</button><button class="primary" id="finish">Finish setup</button></div>
+    </section>
+  </main>
+
+  <script src="/connections.js"></script>
+  <script src="/model-picker.js"></script>
+  <script src="/app.js"></script>
+  <script src="/puter-bridge.js"></script>
+</body>
+</html>

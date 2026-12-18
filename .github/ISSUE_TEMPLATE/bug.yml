@@ -1,0 +1,21 @@
+name: Something went wrong
+description: Sprout did something it shouldn't, or stopped working.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What were you doing, and what went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: details
+    attributes:
+      label: Details from Sprout
+      description: Open Report a problem in Sprout and paste the details box here. It never holds your keys, prompts or email address.
+      render: text

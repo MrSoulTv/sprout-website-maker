@@ -1,0 +1,15 @@
+{
+  "name": "sprout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sprout by ChudFungus: a free, AI-assisted website maker (test release).",
+  "license": "AGPL-3.0-or-later",
+  "author": "Mr Soul (MrSoulTv)",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

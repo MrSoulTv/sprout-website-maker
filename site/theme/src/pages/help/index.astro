@@ -1,0 +1,60 @@
+---
+// The help chat: searches this site's own pages and guides, and (if the
+// visitor turns it on) a small AI in their own browser writes an answer from
+// what it found. If that doesn't fix it, the visitor can send an issue report,
+// which lands in the editor under Forms > Form submissions.
+import Site from "../../layouts/Site.astro";
+import { readCatalog, findPage, SITE } from "../../lib/catalog.mjs";
+import { markdown } from "../../lib/markdown.mjs";
+const { settings } = readCatalog();
+const intro = findPage("help");
+const report = (settings.forms || []).find((f) => f.title === "Issue report");
+const products = readCatalog()
+  .pages.filter((p) => !p.slug.includes("/") && !["404", "help", "about", "contact", "support"].includes(p.slug))
+  .map((p) => p.title)
+  .slice(0, 40);
+---
+<Site title="Help" description={`Get help with ${SITE.name}.`}>
+  <article class="reading help">
+    <h1>{intro?.title || "Help"}</h1>
+    {intro?.body ? <div class="prose" set:html={markdown(intro.body)} /> : <p class="lede">Ask a question. The helper looks through this site's guides for the answer.</p>}
+
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="ask" id="askForm">
+      <label for="q" class="sr-only">Your question</label>
+      <textarea id="q" rows="2" maxlength="800" placeholder="What's going wrong?" required></textarea>
+      <button class="btn" type="submit">Ask</button>
+    </form>
+
+    <div class="helper-ai" id="aiBox" hidden>
+      <p id="aiText"></p>
+      <p class="sizes" id="aiChoice" hidden>
+        <label><input type="radio" name="size" value="small" checked /> Quick (about 400 MB)</label>
+        <label><input type="radio" name="size" value="better" /> Better answers (about 1 GB)</label>
+        <button class="btn quiet" type="button" id="aiLoad">Turn on the AI helper</button>
+      </p>
+      <div class="bar" id="aiBarWrap" hidden><span id="aiBar"></span></div>
+      <p class="meta" id="aiLoadText"></p>
+    </div>
+
+    {report && (
+      <form class="form-card" id="reportForm" hidden data-form={report.id}>
+        <h2>Report a problem</h2>
+        <p class="meta">This goes to the people who look after {SITE.name}. Don't include passwords or card numbers.</p>
+        <input type="hidden" name="form" value={report.id} />
+        <label>Which product
+          <input name="product" list="productList" maxlength="200" required />
+          <datalist id="productList">{products.map((t) => <option value={t} />)}</datalist>
+        </label>
+        <label>What happened<textarea name="what" maxlength="4000" required></textarea></label>
+        <label>Steps to make it happen (optional)<textarea name="steps" maxlength="4000"></textarea></label>
+        <label>Your email, if you'd like a reply (optional)<input type="email" name="contact" maxlength="200" /></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn" type="submit">Send report</button>
+        <p class="meta" id="reportResult" role="status"></p>
+      </form>
+    )}
+    <noscript><p>The helper needs JavaScript. You can still browse the pages from the menu.</p></noscript>
+  </article>
+  <script is:inline type="module" src="/help.js" data-site={SITE.name}></script>
+</Site>

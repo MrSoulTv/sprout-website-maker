@@ -1,0 +1,41 @@
+---
+// Home: what was made in the visual editor if there is any, otherwise the
+// site's name, its tagline, the newest posts and the main pages.
+import Site from "../layouts/Site.astro";
+import { SITE, readCatalog, posts, fmtDate, dateOf } from "../lib/catalog.mjs";
+const { pages, visualHomeParts } = readCatalog();
+const latest = posts().slice(0, 6);
+const main = pages.filter((p) => p.slug !== "404" && !p.slug.includes("/") && !dateOf(p));
+---
+<Site title={SITE.name}>
+  {visualHomeParts?.length ? (
+    <div class="sections" set:html={visualHomeParts.join("")} />
+  ) : (
+    <>
+      <section class="hero">
+        <h1>{SITE.name}</h1>
+        {SITE.tagline && <p class="lede">{SITE.tagline}</p>}
+      </section>
+      {latest.length > 0 && (
+        <section>
+          <h2 class="section-title">Latest</h2>
+          <ul class="cards">
+            {latest.map((p) => (
+              <li><a href={"/" + p.slug + "/"}><small>{fmtDate(dateOf(p))}</small><strong>{p.title}</strong>{p.summary && <span>{p.summary}</span>}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {main.length > 0 && (
+        <section>
+          <h2 class="section-title">Pages</h2>
+          <ul class="cards">
+            {main.map((p) => (
+              <li><a href={"/" + p.slug + "/"}><strong>{p.title}</strong>{p.summary && <span>{p.summary}</span>}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )}
+</Site>

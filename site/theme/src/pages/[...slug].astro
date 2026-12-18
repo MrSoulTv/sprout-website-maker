@@ -1,0 +1,14 @@
+---
+import Site from "../layouts/Site.astro";
+import Article from "../components/Article.astro";
+import { readCatalog } from "../lib/catalog.mjs";
+export function getStaticPaths() {
+  return readCatalog()
+    .pages.filter((p) => p.slug !== "404" && p.slug !== "help" && /^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(p.slug))
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Site title={page.seoTitle || page.title} description={page.seoDescription || page.summary}>
+  <Article page={page} />
+</Site>

@@ -1,0 +1,88 @@
+/* Sprout people service: account and forum pages. Uses the site's own
+   colours from /site.css, so these pages match the rest of the site. */
+.top nav { align-items: center; }
+.acct { display: inline-flex; align-items: center; gap: 8px; }
+.av { border-radius: 50%; object-fit: cover; flex: none; background: var(--line); vertical-align: middle; }
+.av-letter { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent-ink); background: var(--accent); font-size: 0.8em; }
+main.shell.wide { max-width: 1200px; }
+.narrow { max-width: 440px; margin: 0 auto; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 0 0 16px; }
+.card h2 { margin-top: 0; font-size: 20px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; gap: 10px; align-items: flex-end; }
+.row.wrap { flex-wrap: wrap; }
+.grow { flex: 1 1 200px; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 500; font-size: 15px; }
+label small { font-weight: 400; color: var(--muted); }
+label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+input, textarea, select { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+input[type="checkbox"] { width: auto; }
+input[type="number"] { max-width: 140px; }
+textarea { resize: vertical; min-height: 6em; line-height: 1.5; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn { display: inline-block; font: inherit; font-weight: 600; font-size: 15px; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; cursor: pointer; text-decoration: none; text-align: center; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { padding: 5px 11px; font-size: 14px; }
+.btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+.wide-btn { display: block; }
+button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.flash { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); }
+.flash.bad { border-color: #b3261e; }
+.flash.warn { border-color: #b7791f; }
+.warn-text { color: #b7791f; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.or { text-align: center; color: var(--muted); margin: 8px 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tag { display: inline-block; font: 600 11px/1.6 var(--font); text-transform: uppercase; letter-spacing: 1px; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: middle; }
+.count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; text-align: center; }
+ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+
+.acct-head { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.acct-head h1, .acct-head h2 { margin: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.grid2 .card { margin: 0; }
+details summary { cursor: pointer; }
+
+.topics { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+.topic { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.topic a strong { font: 600 18px/1.35 var(--serif); }
+.topic .meta { margin: 2px 0 0; font-size: 14px; }
+.topics .empty { padding: 20px 0; color: var(--muted); }
+.is-hidden { opacity: 0.55; }
+details#new { margin: 16px 0; }
+details#new > summary { list-style: none; display: inline-block; }
+details#new[open] > summary { margin-bottom: 14px; }
+
+.thread .post { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.post-main { flex: 1; min-width: 0; }
+.post-main .meta { margin: 0 0 6px; font-size: 14px; }
+.post-main .prose p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; align-items: center; }
+.tools form { display: inline; }
+.report summary { color: var(--muted); }
+.report form { margin-top: 6px; }
+.modbox { margin: 12px 0; }
+.modbox form { margin-top: 10px; }
+#end { margin-top: 24px; }
+.pager { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.pager [aria-current] { font-weight: 700; }
+
+.admin .tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; border-bottom: 1px solid var(--line); margin: 0 0 20px; padding-bottom: 8px; }
+.admin .tabs a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.admin .tabs a[aria-current] { color: var(--ink); text-decoration: underline; }
+table.list { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.list th, table.list td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.list .right { text-align: right; white-space: nowrap; }
+form.inline { display: inline; }
+.excerpt { margin: 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+@media (max-width: 640px) {
+  table.list thead { display: none; }
+  table.list tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.list td { display: block; border: 0; padding: 2px 0; }
+  table.list .right { text-align: left; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a problem · Sprout by ChudFungus</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Sprout by ChudFungus <span class="tag">Report a problem</span></div>
+    <nav class="topnav"><a href="/">Setup steps</a><a href="/edit/">Edit pages</a></nav>
+  </header>
+
+  <main class="report">
+    <section class="card">
+      <h1>Report a problem or an idea</h1>
+      <p class="lead">Sprout is in its first test release, so every report helps. Tell us what happened, and Sprout adds a few details about this copy below. Nothing is sent until you choose to.</p>
+      <form id="reportForm">
+        <label>What kind of report?
+          <select id="rKind">
+            <option value="Problem">Something went wrong</option>
+            <option value="AI">How an AI choice worked</option>
+            <option value="Idea">An idea or a wish</option>
+          </select>
+        </label>
+        <label>What happened? <input id="rTitle" maxlength="120" placeholder="For example: Groq says my key is wrong" required></label>
+        <label>What did you do just before? <textarea id="rSteps" rows="4" maxlength="3000" placeholder="The steps, so we can make it happen too"></textarea></label>
+        <label>What did you expect instead? <textarea id="rExpect" rows="2" maxlength="1500"></textarea></label>
+        <h3>Details Sprout adds</h3>
+        <p class="muted">Sprout's version, your system, which kinds of AI are connected (not their keys or names), how many pages there are and the last few errors. No keys, sign-ins, prompts or page words. Read it before you send it, and remove anything you'd rather keep.</p>
+        <textarea id="rDetails" class="details" rows="10" spellcheck="false" aria-label="Details Sprout adds">Loading…</textarea>
+        <div class="row">
+          <button type="button" class="primary hidden" id="rOpen">Open a GitHub issue</button>
+          <button type="button" id="rCopy">Copy the report</button>
+        </div>
+        <p class="result" id="rResult" role="status"></p>
+        <p class="muted hidden" id="rNoIssues">The public issue page isn't set up in this copy yet. Copy the report and send it to whoever gave you Sprout.</p>
+      </form>
+    </section>
+  </main>
+  <script src="/report.js"></script>
+</body>
+</html>

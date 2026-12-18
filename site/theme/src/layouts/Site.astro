@@ -1,0 +1,66 @@
+---
+import { SITE, readCatalog, safeLink } from "../lib/catalog.mjs";
+const { settings } = readCatalog();
+const { title, description = SITE.tagline } = Astro.props;
+const here = Astro.url.pathname;
+const pageTitle = !title || title === SITE.name ? SITE.name : `${title} · ${SITE.name}`;
+const nav = (settings.nav || []).filter((l) => l && l.label && l.href);
+const footerLinks = (settings.footerLinks || []).filter((l) => l && l.label && l.href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={title || SITE.name} />
+    {description && <meta property="og:description" content={description} />}
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE.name} />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/sprout-colors.css" />
+    <script src="/account/people.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="shell top-row">
+        <a class="brand" href="/">{SITE.name}</a>
+        {nav.length > 0 && (
+          <nav aria-label="Main">
+            {nav.map((l) => (
+              <a href={safeLink(l.href)} aria-current={here === l.href ? "page" : undefined}>{l.label}</a>
+            ))}
+          </nav>
+        )}
+        <nav class="who" aria-label="Account">
+          <a href="/forum/" data-forum hidden>Forum</a>
+          <a href="/account/" data-account hidden>Sign in</a>
+        </nav>
+      </div>
+    </header>
+    {settings.announcement && <aside class="banner"><div class="shell">{settings.announcement}</div></aside>}
+    <main id="main" class="shell">
+      {settings.maintenance ? (
+        <section class="reading">
+          <h1>Back soon</h1>
+          <p class="lede">This site is being updated. Please check back shortly.</p>
+        </section>
+      ) : (
+        <slot />
+      )}
+    </main>
+    <footer class="foot">
+      <div class="shell foot-row">
+        <p>{settings.footer || SITE.name}</p>
+        <nav aria-label="Footer">
+          {footerLinks.map((l) => <a href={safeLink(l.href)}>{l.label}</a>)}
+          {settings.donate && <a href={safeLink(settings.donate)}>Support</a>}
+          <a href="/help/">Help</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

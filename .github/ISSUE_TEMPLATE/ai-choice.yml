@@ -1,0 +1,27 @@
+name: AI choice report
+description: Tell us how one of the AI choices worked for you, good or bad. Most choices are still being tested.
+labels: [ai-choice]
+body:
+  - type: input
+    id: choice
+    attributes:
+      label: Which AI choice?
+      placeholder: e.g. SambaNova, Puter, Ollama on my computer
+    validations:
+      required: true
+  - type: dropdown
+    id: worked
+    attributes:
+      label: Did it work?
+      options: ["Yes, it made good drafts", "It worked, but the drafts were poor", "No, it gave an error"]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+  - type: textarea
+    id: details
+    attributes:
+      label: Details from Sprout
+      render: text
